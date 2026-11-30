@@ -1,499 +1,82 @@
 ﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-  <title>Project2 ??쒕낫??/title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
-      line-height: 1.6;
-      padding: 40px 20px;
-    }
-    .portal-container {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-    header {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 36px 32px 28px;
-      margin-bottom: 24px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    }
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: #0284c7;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      display: inline-block;
-      background: #e0f2fe;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-    h1 {
-      font-size: 28px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      font-size: 15px;
-      color: #64748b;
-      margin-bottom: 20px;
-    }
-    .kpi-summary-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      border-top: 1px solid #f1f5f9;
-      padding-top: 18px;
-    }
-    .kpi-mini-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .kpi-mini-card span {
-      display: block;
-      font-size: 12px;
-      color: #64748b;
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-    .kpi-mini-card strong {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-    .dash-card {
-      background: #ffffff;
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      padding: 30px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
-    }
-    .dash-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.08);
-      border-color: #38bdf8;
-    }
-    .card-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-      align-self: flex-start;
-    }
-    .tag-blue { background: #e0f2fe; color: #0369a1; }
-    .tag-teal { background: #ccfbf1; color: #0f766e; }
-    .tag-purple { background: #f3e8ff; color: #7e22ce; }
-    .tag-indigo { background: #e0e7ff; color: #3730a3; }
-    .tag-emerald { background: #d1fae5; color: #047857; }
-    .btn-link.emerald {
-      background: #059669;
-      box-shadow: 0 2px 4px rgba(5, 150, 105, 0.25);
-    }
-    .btn-link.emerald:hover {
-      background: #047857;
-    }
-
-    .card-title {
-      font-size: 21px;
-      font-weight: 750;
-      color: #0f172a;
-      margin-bottom: 6px;
-      line-height: 1.35;
-    }
-    .card-sub {
-      font-size: 13px;
-      color: #64748b;
-      margin-bottom: 16px;
-      font-weight: 500;
-    }
-    .card-desc {
-      font-size: 14px;
-      color: #475569;
-      line-height: 1.6;
-      margin-bottom: 20px;
-      flex-grow: 1;
-    }
-    .card-desc ul {
-      padding-left: 18px;
-      margin-top: 8px;
-    }
-    .card-desc li {
-      margin-bottom: 6px;
-    }
-    .badge-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 22px;
-    }
-    .badge-item {
-      font-size: 11px;
-      background: #f1f5f9;
-      color: #475569;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-    .btn-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0284c7;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 13px 20px;
-      border-radius: 10px;
-      transition: background 0.2s ease;
-      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
-    }
-    .btn-link:hover {
-      background: #0369a1;
-    }
-    .btn-link.teal {
-      background: #0d9488;
-      box-shadow: 0 2px 4px rgba(13, 148, 136, 0.25);
-    }
-    .btn-link.teal:hover {
-      background: #0f766e;
-    }
-    .btn-link.purple {
-      background: #7e22ce;
-      box-shadow: 0 2px 4px rgba(126, 34, 206, 0.25);
-    }
-    .btn-link.purple:hover {
-      background: #6b21a8;
-    }
-    .btn-link.indigo {
-      background: #2563eb;
-      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
-    }
-    .btn-link.indigo:hover {
-      background: #1d4ed8;
-    }
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: #64748b;
-      padding-top: 12px;
-    }
-    @media (max-width: 768px) {
-      .kpi-summary-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .dashboard-grid { grid-template-columns: 1fr; }
-      header { padding: 24px 20px; }
-      h1 { font-size: 22px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대시보드 목록</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e5e7eb; --muted:#94a3b8; --accent:#60a5fa; --border:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:48px 16px; background:var(--bg); color:var(--text);
+         font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; }
+  main { max-width:880px; margin:0 auto; }
+  h1 { margin:0 0 24px; font-size:28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { display:block; padding:24px; background:var(--card); border:1px solid var(--border);
+          border-radius:12px; color:inherit; text-decoration:none;
+          transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  .card:hover, .card:focus-visible { transform:translateY(-4px); border-color:var(--accent);
+          box-shadow:0 8px 20px rgba(37,99,235,.18); outline:none; }
+  .card:active { transform:translateY(-1px); }
+  .badge { display:inline-block; margin-bottom:10px; padding:2px 10px; font-size:12px; font-weight:700;
+           color:var(--accent); border:1px solid var(--accent); border-radius:999px; }
+  .title { font-size:18px; font-weight:700; }
+  .desc { display:block; margin-top:8px; color:var(--muted); font-size:13px; line-height:1.5; }
+  .go { display:block; margin-top:16px; color:var(--accent); font-size:14px; }
+  .go::after { content:" \2192"; display:inline-block; transition:transform .15s ease; }
+  .card:hover .go::after, .card:focus-visible .go::after { transform:translateX(4px); }
+</style>
 </head>
 <body>
-  <div class="portal-container">
-    <header>
-      <span class="eyebrow">Project 2 Integrated Dashboard Portal</span>
-      <h1>Project2 ??쒕낫??/h1>
-      <p class="subtitle">?쒖“ 遺???덉쭏 寃?щ???移댄럹 留ㅼ옣 二쇰Ц???덉륫, 異쒓퀬 ??諛곗넚 吏??遺꾨쪟쨌?댁쁺 ??쒕낫?쒓퉴吏 ?듯빀 ?곗씠??遺꾩꽍 ?ы꽭 (Cloudflare Pages 諛고룷??</p>
-      
-      <div class="kpi-summary-row">
-        <div class="kpi-mini-card">
-          <span>?ы꽭 ?섎줉 ?뚯감</span>
-          <strong>02??~ 12?뚯감 (8媛?二쇱젣)</strong>
-        </div>
-        <div class="kpi-mini-card">
-          <span>?쒖“ ?덉쭏 ?곗씠??/span>
-          <strong>6,000嫄??꾩닔 (A쨌B쨌C??</strong>
-        </div>
-        <div class="kpi-mini-card">
-          <span>留ㅼ옣 二쇰Ц ?덉륫 ?곗씠??/span>
-          <strong>3,650嫄?(5媛?留ㅼ옣 2媛쒕뀈)</strong>
-        </div>
-        <div class="kpi-mini-card">
-          <span>諛고룷 ?섍꼍</span>
-          <strong style="color: #0284c7;">Cloudflare Pages</strong>
-        </div>
-      </div>
-    </header>
-
-    <main class="dashboard-grid">
-      <!-- 02?뚯감 ??쒕낫??-->
-      <article class="dash-card">
-        <div>
-          <span class="card-tag tag-blue">02?뚯감 遺꾩꽍 쨌 湲곕낯 EDA</span>
-          <h2 class="card-title">01. 湲곕낯 ?덉쭏 ?꾪솴 & 議곌굔蹂??먯깋 ??쒕낫??/h2>
-          <p class="card-sub">Inspection Exploratory Data Analysis Dashboard</p>
-          <div class="card-desc">
-            ?낃퀬寃???꾩닔 ?곗씠?곗쓽 湲곗큹 ?듦퀎? ?ㅼ감???숈쟻 ?꾪꽣留곸쓣 ?쒓났?섎뒗 湲곕낯 遺꾩꽍 ??쒕낫?쒖엯?덈떎.
-            <ul>
-              <li><strong>?묐젰??쨌 二쇱감 쨌 遺덈웾?щ?</strong> ?ㅼ쨷 ?명꽣?숉떚釉??꾪꽣 諛?珥덇린??湲곕뒫</li>
-              <li>珥?寃?ъ닔?? ?먯젙 媛???섎웾, 遺덈웾 ?섎웾, <strong>醫낇빀 遺덈웾瑜??ㅼ떆媛?KPI 移대뱶</strong> 吏묎퀎</li>
-              <li>遺덈웾 ?좏삎蹂?移섏닔, ?멸?, 以묐웾 ?? 諛쒖깮 鍮덈룄 ?붿빟 諛??묐젰?щ퀎 鍮꾧탳 ?듦퀎??/li>
-            </ul>
-          </div>
-          <div class="badge-list">
-            <span class="badge-item">?ㅼ떆媛??꾪꽣</span>
-            <span class="badge-item">?쒖닔 Vanilla JS</span>
-            <span class="badge-item">?곗씠???꾩쟾 ?댁옣</span>
-            <span class="badge-item">?ㅽ봽?쇱씤 援щ룞</span>
-          </div>
-        </div>
-        <a href="./inspection-eda/inspection_dashboard.html" class="btn-link">
-          02?뚯감 ??쒕낫???닿린 &nbsp;??
-        </a>
-      </article>
-
-      <!-- 03?뚯감 ??쒕낫??-->
-      <article class="dash-card">
-        <div>
-          <span class="card-tag tag-teal">03?뚯감 遺꾩꽍 쨌 ?묐젰???ш퀎??寃??/span>
-          <h2 class="card-title">02. ?묐젰???ш퀎??寃??& ?ы솕 遺꾩꽍 ??쒕낫??/h2>
-          <p class="card-sub">Supplier Contract Renewal Review & In-depth Analysis</p>
-          <div class="card-desc">
-            ?묐젰?щ퀎 ?덉쭏 ?몄감, 怨듦뎄 留덈え ?쒕━?꾪듃, ?ш퀎??寃?좎쓽寃?諛?2李⑥썝 ?곗젏?꾨? ?듯빀 ?쒓났?⑸땲??
-            <ul>
-              <li><strong>01 ?묐젰?щ퀎 ?덉쭏 ?섏?:</strong> 移섏닔 ?듦퀎?? 諛섏쓳??SVG ?덉뒪?좉렇??& 諛뺤뒪?뚮’</li>
-              <li><strong>02 A??吏묒쨷 ?먭?:</strong> 1二?vs 8二쇱감 移섏닔 ?쒕━?꾪듃, ?쇱씤/?묒뾽議??덊듃留?(二쇱감蹂??꾪꽣)</li>
-              <li><strong>03 ?묐젰??寃???섍껄:</strong> ?듭떖 寃곕줎 3媛吏, ?ш퀎???섍껄 & 洹쇨굅 鍮꾧탳??/li>
-              <li><strong>04 異붽? ?ㅼ뒿 (1~4踰?:</strong> 以묐웾 ?덉쭏, <strong>移섏닔-以묐웾 2李⑥썝 ?곗젏??洹쒓꺽 ?덈룄??</strong></li>
-            </ul>
-          </div>
-          <div class="badge-list">
-            <span class="badge-item">5媛?硫????/span>
-            <span class="badge-item">SVG 踰≫꽣 李⑦듃</span>
-            <span class="badge-item">2李⑥썝 洹쒓꺽 ?덈룄??/span>
-            <span class="badge-item">Base64 ?대?吏 ?댁옣</span>
-          </div>
-        </div>
-        <a href="./supplier-review/supplier_review.html" class="btn-link teal">
-          03?뚯감 ??쒕낫???닿린 &nbsp;??
-        </a>
-      </article>
-
-      <!-- 04?뚯감 ??쒕낫??-->
-      <article class="dash-card">
-        <div>
-          <span class="card-tag tag-purple">04?뚯감 遺꾩꽍 쨌 ?앹궛議곌굔 ?곴?愿怨?/span>
-          <h2 class="card-title">03. ?앹궛議곌굔-?덉쭏 ?곴?愿怨??ы솕 ??쒕낫??/h2>
-          <p class="card-sub">Process Condition vs Quality Correlation Dashboard</p>
-          <div class="card-desc">
-            媛怨듭떆媛? 怨듦뎄 ?꾩쟻媛怨듭닔, ?ㅻ퉬蹂??곗씠?곗? ?덉쭏(移섏닔쨌以묐웾) 媛??곴?愿怨?諛?怨듭젙 ?댁긽 ?먯씤??異붿쟻?⑸땲??
-            <ul>
-              <li><strong>?명꽣?숉떚釉??곗젏??</strong> 異?蹂??媛怨듭떆媛? 移섏닔, 以묐웾, 怨듦뎄?? ?먯쑀 ?좏깮 諛??묐젰?щ퀎 ?꾪꽣留?/li>
-              <li><strong>?ㅼ떆媛??곴? ?듦퀎:</strong> ?쒕낯 ?? ?쇱뼱???곴?怨꾩닔(r), ?뚭? 湲곗슱湲? ?붿감 ?쒖??몄감 ?ㅼ떆媛??곗텧</li>
-              <li><strong>?ы솕 遺꾩꽍 ?뺣? 李⑦듃:</strong> 4蹂???덊듃留? ?ъ뒯????꽕(?꾩껜 vs 痢듯솕), ?ㅻ퉬蹂?留덈え 鍮꾧탳</li>
-              <li><strong>怨듭떇 媛먯궗 吏덉쓽??</strong> 怨듦뎄 ?섎챸 愿由?湲곗?, 媛怨듭냽???쒖뼱 ?먭? 泥댄겕由ъ뒪??/li>
-            </ul>
-          </div>
-          <div class="badge-list">
-            <span class="badge-item">SVG ?숈쟻 ?곗젏??/span>
-            <span class="badge-item">異?蹂???숈쟻 ?꾪솚</span>
-            <span class="badge-item">?ъ뒯????꽕 洹쒕챸</span>
-            <span class="badge-item">?ㅽ봽?쇱씤 ?⑤룆 援щ룞</span>
-          </div>
-        </div>
-        <a href="./correlation-dashboard/correlation_dashboard.html" class="btn-link purple">
-          04?뚯감 ??쒕낫???닿린 &nbsp;??
-        </a>
-      </article>
-
-      <!-- 05?뚯감 ??쒕낫??(?좉퇋 異붽?) -->
-      <article class="dash-card">
-        <div>
-          <span class="card-tag tag-indigo">05?뚯감 遺꾩꽍 쨌 癒몄떊?щ떇 ?뚭? ?덉륫</span>
-          <h2 class="card-title">05?뚯감-留ㅼ옣 二쇰Ц???덉륫 寃??/h2>
-          <p class="card-sub">Store Orders Machine Learning Forecast & Review Dashboard</p>
-          <div class="card-desc">
-            移댄럹 釉뚮옖??5媛?留ㅼ옣??怨쇨굅 2?꾩튂 ?ㅼ쟻??湲곕컲?쇰줈 ?듭씪 二쇰Ц嫄댁닔瑜??덉륫?섎뒗 ?좏삎?뚭? 紐⑤뜽 ??쒕낫?쒖엯?덈떎.
-            <ul>
-              <li><strong>留ㅼ옣 ?좏깮 ?꾪꽣 (?꾩껜 ?ы븿):</strong> 留ㅼ옣蹂??ㅼ젣 vs ?덉륫 ?쇱씪 異붿씠 ?쇱씤 李⑦듃 諛?KPI ?ㅼ떆媛?媛깆떊</li>
-              <li><strong>?뚭?怨꾩닔 二쇱슂 ?댁꽍:</strong> ?곸뾽?덉젙?쒓컙(+21.6嫄?h), ?덉젙?좎씤??+23.0嫄?10%p), ?좎슂???쇳겕(+53.2嫄?</li>
-              <li><strong>?숈뒿 vs ?됯? 湲곌컙 遺꾨━:</strong> ?숈뒿 ?꾪솴(?덊듃留?怨??됯? 湲곌컙(?곗젏??諛?Top ?ㅼ감 湲곕줉) 援щ텇 ?쒓났</li>
-              <li><strong>?ㅼ감 ?ъ링 遺꾩꽍:</strong> ?щ쫫泥?7~8?? ?좎떎??怨쇱냼 ?덉륫 ?먯씤 諛?怨듯쑕??愿묐났?? 媛뺣궓??怨쇰? ?덉륫 由ъ뒪??/li>
-            </ul>
-          </div>
-          <div class="badge-list">
-            <span class="badge-item">留ㅼ옣蹂??숈쟻 ?꾪꽣</span>
-            <span class="badge-item">Chart.js ?명꽣?숉떚釉?/span>
-            <span class="badge-item">?좏삎?뚭? 紐⑤뜽</span>
-            <span class="badge-item">?ㅼ떆媛??ㅼ감 遺꾩꽍</span>
-          </div>
-        </div>
-        <a href="./order-forecast/orders_dashboard.html" class="btn-link indigo">
-          05?뚯감-留ㅼ옣 二쇰Ц???덉륫 寃???닿린 &nbsp;??
-        </a>
-      </article>
-
-      <!-- 06?뚯감 ??쒕낫??(?좉퇋 異붽?) -->
-      <article class="dash-card">
-        <div>
-          <span class="card-tag tag-emerald">06?뚯감 遺꾩꽍 쨌 ?덉륫 ?됯? 諛??됱궗 ?뺣낫 蹂댁셿</span>
-          <h2 class="card-title">06?뚯감-留ㅼ옣 二쇰Ц???덉륫 寃??/h2>
-          <p class="card-sub">Store Orders Forecast Evaluation & Event Integration Dashboard</p>
-          <div class="card-desc">
-            05?뚯감 泥??좏삎?뚭? 紐⑤뜽???쒓퀎瑜?吏꾨떒?섍퀬, ?댁쁺?뺣낫(?붋룰킅怨졖룰났?댁씪)? 二쇰? ?됱궗 ?곗씠?곕? 寃고빀?섏뿬 ?덉륫?μ쓣 洹밸??뷀븳 怨좊룄????쒕낫?쒖엯?덈떎.
-            <ul>
-              <li><strong>4? 紐⑤뜽 醫낇빀 鍮꾧탳:</strong> 留ㅼ옣?됯퇏 ??泥??뚭? ???뺣낫異붽? ???됱궗異붽? (理쒖쥌 MAE 46.0嫄? RMSE 56.3嫄??ъ꽦)</li>
-              <li><strong>留ㅼ옣蹂꽷룹씪蹂??ㅼ감 吏꾨떒:</strong> ?좎떎??98.9% 怨쇱냼 ?덉륫 ?먯씤 洹쒕챸 諛?0 湲곗????쇰퀎 ?ㅼ감 ?쒓퀎??遺꾩꽍</li>
-              <li><strong>?됱궗??vs 鍮꾪뻾?ъ씪 ?ъ링 鍮꾧탳:</strong> ?됱궗???ㅼ감 116.5嫄???48.3嫄?58.5%?? ???媛쒖꽑 諛??꾩껜 ?됯퇏 李⑹떆 洹쒕챸</li>
-              <li><strong>?댁쁺 理쒖쟻??寃???섍껄:</strong> 200嫄??댁긽 珥덈????묓겕 0嫄??꾩쟾 ?뚮㈇, ?됱궗???몃젰 1~2??異붽? 諛곗튂 媛?대뱶</li>
-            </ul>
-          </div>
-          <div class="badge-list">
-            <span class="badge-item">?명꽣?숉떚釉?Plotly</span>
-            <span class="badge-item">4? 紐⑤뜽 ?깅뒫 鍮꾧탳</span>
-            <span class="badge-item">?됱궗 ?④낵 ?ъ링 寃利?/span>
-            <span class="badge-item">?낅┰ 留ㅼ옣 ?꾪꽣 ?곕룞</span>
-          </div>
-        </div>
-        <a href="./order-forecast-06/orders_dashboard_06.html" class="btn-link emerald">
-          06?뚯감-留ㅼ옣 二쇰Ц???덉륫 寃???닿린 &nbsp;??
-        </a>
-      </article>
-
-      <!-- 08?뚯감 ??쒕낫??(?좉퇋 異붽?) -->
-      <article class="dash-card">
-        <div>
-          <span class="card-tag tag-blue" style="background: #eff6ff; color: #1d4ed8; font-weight: 800;">08?뚯감 遺꾩꽍 쨌 紐⑤뜽 鍮꾧탳 & 怨쇱쟻??吏꾨떒</span>
-          <h2 class="card-title">08?뚯감-留ㅼ옣 二쇰Ц???덉륫 紐⑤뜽 寃??/h2>
-          <p class="card-sub">Store Orders Model Review & Final Verification Dashboard</p>
-          <div class="card-desc">
-            ?쒖감 ?뺣낫 湲곕컲 ?좏삎?뚭? 湲곗??좉낵 ?섏궗寃곗젙?섎Т 源딆씠蹂?怨쇱쟻?⑹쓣 吏꾨떒?섍퀬, 300洹몃（ ?쒕뜡?щ젅?ㅽ듃 ?숈긽釉붿쓣 鍮꾧탳?섏뿬 9~10???ㅼ쟾 紐⑤뜽??理쒖쥌 ?뺤젙??醫낇빀 寃????쒕낫?쒖엯?덈떎.
-            <ul>
-              <li><strong>01 紐⑤뜽蹂??깅뒫 鍮꾧탳:</strong> ?좏삎?뚭?(27.16) vs ?쒕뜡?щ젅?ㅽ듃(30.49) vs ????몃━(33.08) ?명꽣?숉떚釉?留됰? 李⑦듃</li>
-              <li><strong>02 ?섎Т 源딆씠? 怨쇱쟻??</strong> 源딆씠 2쨌8쨌?쒗븳?놁쓬 ?숈뒿/?됯? MAE ?좉렇?섑봽 諛?RMSE ??吏꾨떒 (?붽린 vs ?쇰컲??</li>
-              <li><strong>03 留ㅼ옣蹂??명꽣?숉떚釉?鍮꾧탳:</strong> 5媛?留ㅼ옣 ?숈쟻 ?쒕∼?ㅼ슫, ?ㅼ젣 vs 3媛?紐⑤뜽 92???쇱씪 異붿씠 諛?留ㅼ옣蹂??뺣? ?댁꽍</li>
-              <li><strong>04 紐⑤뜽 寃?좎쓽寃?& 9~10??理쒖쥌?됯?:</strong> OLS ?좎젙 洹쇨굅, ?꾩쟾 ?낅┰ 305嫄?寃利?MAE 23.85嫄??ъ꽦) 留ㅼ옣蹂?異붿씠 李⑦듃</li>
-            </ul>
-          </div>
-          <div class="badge-list">
-            <span class="badge-item">KOLFEST ?먮뵒?좊━??/span>
-            <span class="badge-item">4媛??곸뿭 ?꾩쟾 ?듯빀</span>
-            <span class="badge-item">?숈쟻 留ㅼ옣 ?쒕∼?ㅼ슫</span>
-            <span class="badge-item">?꾩쟾 ?먮┰??HTML</span>
-          </div>
-        </div>
-        <a href="./order-model-08/orders_model_review.html" class="btn-link" style="background: #1d4ed8;">
-          08?뚯감-留ㅼ옣 二쇰Ц???덉륫 紐⑤뜽 寃???닿린 &nbsp;??
-        </a>
-      </article>
-
-      <!-- 10?뚯감 ??쒕낫??(?좉퇋 異붽?) -->
-      <article class="dash-card">
-        <div>
-          <span class="card-tag tag-teal" style="background: #fef3c7; color: #b45309; font-weight: 800;">10?뚯감 遺꾩꽍 쨌 遺꾨쪟 紐⑤뜽 鍮꾧탳 &amp; ?꾧퀎媛?寃??/span>
-          <h2 class="card-title">10?뚯감-諛곗넚 吏??遺꾨쪟 紐⑤뜽 鍮꾧탳 寃??/h2>
-          <p class="card-sub">Delivery Delay Classification Model &amp; Threshold Review (2026-11-25)</p>
-          <div class="card-desc">
-            異쒓퀬 ??諛곗넚 吏???덉륫 紐⑤뜽(?섏궗寃곗젙?섎Т 源딆씠 4쨌6, ?쒕뜡?щ젅?ㅽ듃 None쨌balanced)怨??꾧퀎媛?50% vs 30%) 蹂?붿뿉 ?곕Ⅸ ?먯? ?깅뒫쨌?먭? 遺?댁쓣 鍮꾧탳??蹂닿퀬?쒖엯?덈떎.
-            <ul>
-              <li><strong>?꾧퀎媛?鍮꾧탳 (50% vs 30%):</strong> ?숈씪 ?뺣쪧?먯꽌 30~50% 援ш컙 ?몄엯 ?④낵(+91嫄?吏???먯? vs +148嫄??뺤긽 ?먭?)</li>
-              <li><strong>源딆씠 4 vs 源딆씠 6 鍮꾧탳:</strong> ?ㅼ젣 源딆씠(4??)쨌????16??7) ?뺤옣 諛??됯? F1 媛쒖꽑(35.21% ??41.84%)</li>
-              <li><strong>?쒕뜡?щ젅?ㅽ듃 &amp; 媛以묒튂:</strong> None(?뺣???84.75%, 59嫄? vs balanced(?ы쁽??75.72%, F1 48.88%, 873嫄?</li>
-              <li><strong>?낅Т ?곹솴蹂?紐⑤뜽 異붿쿇:</strong> ?먭? ?몃젰 遺議?vs 吏???꾨씫 遺???곹솴蹂?洹쇨굅 ?쒖떆</li>
-            </ul>
-          </div>
-          <div class="badge-list">
-            <span class="badge-item">4媛?紐⑤뜽 ?쇰룞?됰젹</span>
-            <span class="badge-item">50% vs 30% ?꾧퀎媛?/span>
-            <span class="badge-item">8?④퀎 ?쒖감 李⑦듃 ?댁옣</span>
-            <span class="badge-item">?ㅽ봽?쇱씤 ?먮┰??HTML</span>
-          </div>
-        </div>
-        <a href="./delivery-model-10/delivery_model_review.html" class="btn-link" style="background: #d97706;">
-          10?뚯감-諛곗넚 紐⑤뜽 鍮꾧탳 寃곌낵 ?닿린 &nbsp;??
-        </a>
-      </article>
-
-      <!-- 12?뚯감 ??쒕낫??(?좉퇋 異붽?) -->
-      <article class="dash-card">
-        <div>
-          <span class="card-tag tag-teal" style="background: #dbeafe; color: #1e40af; font-weight: 800;">12?뚯감 遺꾩꽍 쨌 諛곗넚 吏???댁쁺 &amp; 紐⑤뜽 怨좊룄??/span>
-          <h2 class="card-title">12?뚯감-諛곗넚 ?댁쁺 ?꾪솴 ??쒕낫??/h2>
-          <p class="card-sub">Delivery Operations Control &amp; Priority Triage Dashboard (2026-11-28)</p>
-          <div class="card-desc">
-            濡쒖??ㅽ떛 C쨌媛以묒튂 鍮꾧탳, ?ㅼ??쇰쭅 寃利? 6媛?紐⑤뜽 ?듯빀 ?됯? 諛?9??理쒖쥌 寃利앹쓣 嫄곗퀜 ?뺤젙??紐⑤뜽(媛以묒튂 ?곸슜 ?쒕뜡?щ젅?ㅽ듃 balanced 쨌 50%)濡?10???ㅼ쟾 9???댁쁺 二쇰Ц???ъ쟾 ?먭??섎뒗 ??쒕낫?쒖엯?덈떎.
-            <ul>
-              <li><strong>?ㅼ떆媛?議고쉶 &amp; KPI 3醫?</strong> 理쒖떊 ?먭???2026-10-20)쨌理쒓렐 3?셋룹턀洹?7?셋?0???꾩껜, ?쇳꽣쨌?댁넚??議고쉶 諛?珥덇린??/li>
-              <li><strong>????곗꽑?쒖쐞 1~4?쒖쐞:</strong> ?ъ쑀?쇱닔쨌?ш퀬 ?곹깭 湲곗? 湲닿툒???뺣젹, 寃??諛?議곌굔 ?쇱튂 CSV ?ㅼ슫濡쒕뱶</li>
-              <li><strong>臾쇰쪟?쇳꽣 ?명꽣?숉떚釉?遺꾪룷:</strong> ?쇳꽣蹂??꾩껜쨌?꾪뿕 二쇰Ц쨌?덉륫 ?꾪뿕 鍮꾩쑉 李⑦듃 諛??대┃ ?곕룞 ?꾪꽣</li>
-              <li><strong>紐⑤뜽 湲곗? 쨌 鍮꾧탳 李멸퀬 諛깆뾽 ??</strong> 6媛?紐⑤뜽 鍮꾧탳?? 7~8??vs 9??理쒖쥌 ?됯? 諛??꾩뾽 二쇱쓽?ы빆 遺꾨━ ?섎줉</li>
-            </ul>
-          </div>
-          <div class="badge-list">
-            <span class="badge-item">?댁쁺쨌諛깆뾽 2????/span>
-            <span class="badge-item">?명꽣?숉떚釉?Plotly</span>
-            <span class="badge-item">1~4?쒖쐞 CSV export</span>
-            <span class="badge-item">?ы썑寃곌낵 鍮꾪룷???먮┰ HTML</span>
-          </div>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <a href="./delivery_operations/delivery_operations.html" class="btn-link" style="background: #0f766e;">
-            12?뚯감-諛곗넚 ?댁쁺 ?꾪솴 ??쒕낫???닿린 &nbsp;??
-          </a>
-          <a href="./delivery_operations/delivery_operations_extra.html" class="btn-link" style="background: #1d4ed8;">
-            [異붽??ㅼ뒿 ?좏깮 3] 二쇰Ц ?먭? ?뚰겕踰ㅼ튂 ?닿린 &nbsp;??
-          </a>
-        </div>
-      </article>
-
-      <!-- 13?뚯감 移대뱶 -->
-      <article class="dash-card">
-        <div>
-          <div class="card-eyebrow">13?뚯감 쨌 2026-11-30</div>
-          <h2 class="card-title">?щ궡 援먯쑁 ?댁쁺 醫낇빀 寃????쒕낫??/h2>
-          <p class="card-desc">
-            2026???곌컙 8媛?援먯쑁怨쇱젙(32?뚯감, ?섍컯 ?곗씤??1,019紐? ?쇰뱶諛?600嫄댁쓣 醫낇빀 遺꾩꽍???ㅽ봽?쇱씤 ??쒕낫??
-            ?꾩껜 ?댁쁺 ?꾪솴 ??援먯쑁蹂??됯?(留뚯”?꽷룰린??꽷룻엳?몃㏊) ??吏묐떒蹂?李⑥씠쨌?붽뎄 ?ㅼ떆媛??먯깋湲???2027??3? 媛쒖꽑 怨쇱젣 ?쒖쑝濡?援ъ꽦?⑸땲??
-          </p>
-          <ul class="feature-list">
-            <li><strong>?꾩껜 ?댁쁺 ?꾪솴 (怨좎젙 KPI):</strong> 珥?32?뚯감쨌?섍컯 ?곗씤??1,019紐끒룹킑 ?댁쁺鍮?39,669,000?먃룹쟾泥??묐떟瑜?58.88%</li>
-            <li><strong>援먯쑁蹂??됯?:</strong> 8媛?怨쇱젙蹂?留뚯”?꽷룰린???鍮꾧탳 諛붿감??+ ?꾨컲留뚯”?꽸쀬뾽臾댄솢?⑷린???5횞5 ?덊듃留?/li>
-            <li><strong>吏묐떒蹂??먯깋湲?(?숈쟻):</strong> 援먯쑁쨌議곗쭅쨌吏곷Т쨌洹쇱냽쨌寃쏀뿕 5以??꾪꽣 + ?뺤젣 ?섍껄 ?ㅼ썙???ㅼ떆媛?寃?? ?쇰뱶諛?移대뱶 600嫄??섏씠吏?/li>
-            <li><strong>?대뀈??3? 媛쒖꽑 怨쇱젣:</strong> ?낅Т ?먮룞???섍꼍?먭?쨌?묒? 遺꾨컲쨌湲고쉷??吏곷Т蹂??щ? 紐⑤뱢 ???먯닔쨌?ㅼ썙??洹쇨굅 諛??ㅽ뻾 ??泥댄겕由ъ뒪???ы븿</li>
-          </ul>
-          <div class="badge-list">
-            <span class="badge-item">?ㅽ봽?쇱씤 ?꾩쟾 ?먮┰ HTML</span>
-            <span class="badge-item">?명꽣?숉떚釉?Plotly</span>
-            <span class="badge-item">600嫄??쇰뱶諛??댁옣 ?먯깋湲?/span>
-            <span class="badge-item">2027 媛쒖꽑 怨쇱젣 3嫄?/span>
-          </div>
-        </div>
-        <div>
-          <a href="./training-review/training_review.html" class="btn-link" style="background: #7c3aed;">
-            13?뚯감-援먯쑁 ?댁쁺 寃????쒕낫???닿린 &nbsp;??
-          </a>
-        </div>
-      </article>
-
-    </main>
-
-    <footer>
-      <p>Project 2 ?곗씠??遺꾩꽍 ?ㅼ뒿 ?ы꽭 &nbsp;쨌&nbsp; Cloudflare Pages 諛고룷???뺤쟻 ?뱀궗?댄듃</p>
-    </footer>
+<main>
+  <h1>대시보드 목록</h1>
+  <div class="grid">
+    <a class="card" href="inspection-eda/inspection_dashboard.html">
+      <span class="badge">02회차</span>
+      <span class="title">inspection_dashboard.html</span>
+      <span class="go">열기</span>
+    </a>
+    <a class="card" href="supplier-review/supplier_review.html">
+      <span class="badge">03회차</span>
+      <span class="title">supplier_review.html</span>
+      <span class="go">열기</span>
+    </a>
+    <a class="card" href="order-forecast/orders_dashboard.html">
+      <span class="badge">05회차</span>
+      <span class="title">매장 주문량 예측 검토</span>
+      <span class="go">열기</span>
+    </a>
+    <a class="card" href="order-forecast-06/orders_dashboard_06.html">
+      <span class="badge">06회차</span>
+      <span class="title">매장 주문량 예측 검토</span>
+      <span class="go">열기</span>
+    </a>
+    <a class="card" href="order-model-08/orders_model_review.html">
+      <span class="badge">08회차</span>
+      <span class="title">매장 주문량 예측 모델 검토</span>
+      <span class="go">열기</span>
+    </a>
+    <a class="card" href="delivery-model-10/delivery_model_review.html">
+      <span class="badge">10회차</span>
+      <span class="title">배송 운영 모델 검토</span>
+      <span class="go">열기</span>
+    </a>
+    <a class="card" href="delivery-operations-12/delivery_operations.html">
+      <span class="badge">12회차</span>
+      <span class="title">배송 운영 현황</span>
+      <span class="desc">10월 운영 주문 위험 현황, 대응 우선순위(1~4순위), 센터별 위험 그래프, 엑셀 다운로드 · 모델: 가중치 적용 랜덤포레스트, 임계값 50%</span>
+      <span class="go">열기</span>
+    </a>
+    <a class="card" href="training-review/training_review.html">
+      <span class="badge">13회차</span>
+      <span class="title">사내 교육 운영 종합 검토 대시보드</span>
+      <span class="desc">8개 과정 32회차 · 수강 연인원 1,019명 · 설문 600건 / 교육별 만족도·기대도·히트맵, 집단별 실시간 탐색기, 2027년 3대 개선 과제</span>
+      <span class="go">열기</span>
+    </a>
   </div>
+</main>
 </body>
 </html>
