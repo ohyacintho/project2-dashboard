@@ -4362,7 +4362,8 @@ function updateDistChart() {
 }
 
 function escapeRegExp(s) {
-  return s.replace(/[.*+?^${}()|[\]\]/g, '\$&');
+  const specials = new Set(['.', '*', '+', '?', '^', '$', '{', '}', '(', ')', '|', '[', ']', String.fromCharCode(92)]);
+  return Array.from(s).map(ch => specials.has(ch) ? String.fromCharCode(92) + ch : ch).join('');
 }
 
 function renderCards() {
